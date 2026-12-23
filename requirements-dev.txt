@@ -1,0 +1,6 @@
+# Dépendances de tests, qualité et audit de sécurité (Cours 6 & Cours 10)
+-r requirements.txt
+pytest>=8.3.0,<9.0.0
+httpx>=0.27.2,<1.0.0
+pip-audit>=2.7.3,<3.0.0
+ruff>=0.8.0,<1.0.0

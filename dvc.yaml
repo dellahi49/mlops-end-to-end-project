@@ -1,0 +1,54 @@
+# Pipeline DVC reproductible — Cours 3 (p. 36-37)
+# Pour utiliser DVC avec un stockage distant :
+#   dvc init
+#   dvc remote add -d storage s3://my-bucket/dvc
+#   dvc repro
+stages:
+  ingest_and_prepare:
+    cmd: python -m src.data_pipeline
+    deps:
+      - src/data_pipeline.py
+      - src/data_quality.py
+      - params.yaml
+    outs:
+      - data/raw/breast_cancer_raw.csv
+      - data/raw/breast_cancer_raw.json
+      - data/raw/breast_cancer_raw.parquet
+      - data/processed/train.parquet
+      - data/processed/val.parquet
+      - data/processed/test.parquet
+      - data/processed/train.csv
+      - data/processed/val.csv
+      - data/processed/test.csv
+      - data/reference/reference.parquet
+    metrics:
+      - reports/data_quality_report.json:
+          cache: false
+
+  train:
+    cmd: python -m src.train
+    deps:
+      - src/model.py
+      - src/train.py
+      - data/processed/train.parquet
+      - data/processed/test.parquet
+      - params.yaml
+    outs:
+      - models/model.joblib
+    metrics:
+      - reports/metrics.json:
+          cache: false
+
+  drift_check:
+    cmd: python -m monitoring.drift_detection
+    deps:
+      - monitoring/drift_detection.py
+      - data/reference/reference.parquet
+      - params.yaml
+    outs:
+      - data/production/production_drifted.parquet
+    metrics:
+      - reports/drift_report.json:
+          cache: false
+      - reports/drift_report_weather.json:
+          cache: false

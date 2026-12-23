@@ -1,0 +1,34 @@
+# Paramètres centralisés du pipeline MLOps — reproductibilité (Cours 3, 6, 7, 9, 10)
+
+data:
+  dataset_name: breast_cancer_wisconsin
+  test_size: 0.2
+  val_size: 0.2
+  random_state: 42
+  raw_csv: data/raw/breast_cancer_raw.csv
+  raw_json: data/raw/breast_cancer_raw.json
+  raw_parquet: data/raw/breast_cancer_raw.parquet
+  processed_dir: data/processed
+  reference_parquet: data/reference/reference.parquet
+  production_parquet: data/production/production_drifted.parquet
+
+model:
+  name: BreastCancerClassifier
+  experiment: Model_Registry_Lab
+  model_type: LogisticRegression
+  imputer_strategy: median
+  max_iter: 1000
+  c_value: 1.0
+  random_state: 42
+
+validation:
+  min_accuracy: 0.90
+  min_f1: 0.90
+  min_precision: 0.85
+  min_recall: 0.85
+
+drift:
+  alpha: 0.05
+  psi_threshold: 0.20
+  shift_std: 1.2
+  random_state: 42

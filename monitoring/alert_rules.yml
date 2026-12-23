@@ -1,0 +1,35 @@
+# Règles d'alerte Prometheus — Cours 9 (TP 6, p. 10 & 16)
+groups:
+  - name: ml_inference_alerts
+    rules:
+      - alert: HighAPILatencyP95
+        expr: histogram_quantile(0.95, sum(rate(api_request_duration_seconds_bucket[5m])) by (le)) > 0.5
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Latence P95 élevée sur l'API d'inférence"
+          description: "La latence P95 dépasse le SLO de 500 ms depuis plus d'une minute."
+
+      - alert: HighAPIErrorRate
+        expr: |
+          (
+            sum(rate(api_requests_total{status=~"5.."}[5m]))
+            /
+            clamp_min(sum(rate(api_requests_total[5m])), 1)
+          ) > 0.05
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Taux d'erreur HTTP 5xx > 5 %"
+          description: "Examiner les logs structurés et vérifier la disponibilité du modèle MLflow."
+
+      - alert: ModelServiceDown
+        expr: up{job="ml-inference-api"} == 0
+        for: 30s
+        labels:
+          severity: critical
+        annotations:
+          summary: "API d'inférence inaccessible"
+          description: "Prometheus ne parvient plus à scraper /metrics sur api:8000."

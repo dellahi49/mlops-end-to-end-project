@@ -1,0 +1,42 @@
+# Workflow CI/CD GitHub Actions — Cours 6 (TP 3, p. 22) & Cours 10 (TP 7, p. 8)
+name: ML CI/CD Pipeline
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test-and-validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements-dev.txt
+
+      - name: Lint with ruff
+        run: ruff check src app monitoring tests scripts pipeline.py
+
+      - name: Run data pipeline & model training (reproducibility)
+        run: |
+          python -m src.data_pipeline
+          python -m src.train
+          python -m monitoring.drift_detection
+
+      - name: Run automated pytest suite
+        run: pytest -v
+
+      - name: Run security dependency audit (non-blocking report)
+        continue-on-error: true
+        run: pip-audit -r requirements.txt

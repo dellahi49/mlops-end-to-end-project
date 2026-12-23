@@ -1,0 +1,48 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+env/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Environment & Secrets (Cours 10)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# MLflow local artifacts & database (Cours 7 & 8)
+mlflow.db
+mlflow.db-*
+mlruns/
+mlartifacts/
+
+# Trained binary model artifact (reproduit par `python -m src.train`)
+models/*.joblib
+models/*.pkl
+
+# Generated temporary data (garder la structure via .gitkeep)
+data/raw/*.csv
+data/raw/*.json
+data/raw/*.parquet
+data/processed/*.csv
+data/processed/*.parquet
+data/reference/*.parquet
+data/reference/*.csv
+data/production/*.parquet
+data/production/*.csv
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log
