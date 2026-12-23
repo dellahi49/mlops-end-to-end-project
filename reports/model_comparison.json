@@ -1,0 +1,138 @@
+{
+  "generated_at": "2026-12-23T00:12:04.456663+00:00",
+  "model_name": "BreastCancerClassifier",
+  "thresholds": {
+    "min_accuracy": 0.9,
+    "min_f1": 0.9
+  },
+  "versions": [
+    {
+      "label": "v1",
+      "model_name": "BreastCancerClassifier",
+      "version": "1",
+      "run_id": "95bdee9c1924496dbdd4265a053ba1fa",
+      "run_name": "v1_baseline_C0.1",
+      "hyperparameters": {
+        "C": 0.1,
+        "max_iter": 500,
+        "imputer_strategy": "median"
+      },
+      "metrics": {
+        "accuracy": 0.9737,
+        "precision": 0.9726,
+        "recall": 0.9861,
+        "f1_score": 0.9793,
+        "roc_auc": 0.9957
+      },
+      "tracking_uri": "sqlite:///C:/Users/User1/.gemini/antigravity/scratch/mlops-end-to-end-project/mlflow.db",
+      "validation": {
+        "model_name": "BreastCancerClassifier",
+        "version": "1",
+        "run_id": "95bdee9c1924496dbdd4265a053ba1fa",
+        "metrics": {
+          "accuracy": 0.9737,
+          "f1_score": 0.9793,
+          "precision": 0.9726,
+          "recall": 0.9861
+        },
+        "thresholds": {
+          "min_accuracy": 0.9,
+          "min_f1": 0.9
+        },
+        "passed": true,
+        "alias_assigned": "candidate"
+      },
+      "promotion": {
+        "promoted": true,
+        "model_name": "BreastCancerClassifier",
+        "champion_version": "1",
+        "champion_f1": 0.9793,
+        "previous_champion_version": null,
+        "model_uri": "models:/BreastCancerClassifier@champion"
+      }
+    },
+    {
+      "label": "v2",
+      "model_name": "BreastCancerClassifier",
+      "version": "2",
+      "run_id": "8d9a413551934626827acd1a2a97bf04",
+      "run_name": "v2_regularized_C1.0",
+      "hyperparameters": {
+        "C": 1.0,
+        "max_iter": 1000,
+        "imputer_strategy": "median"
+      },
+      "metrics": {
+        "accuracy": 0.9825,
+        "precision": 0.9861,
+        "recall": 0.9861,
+        "f1_score": 0.9861,
+        "roc_auc": 0.9954
+      },
+      "tracking_uri": "sqlite:///C:/Users/User1/.gemini/antigravity/scratch/mlops-end-to-end-project/mlflow.db",
+      "validation": {
+        "model_name": "BreastCancerClassifier",
+        "version": "2",
+        "run_id": "8d9a413551934626827acd1a2a97bf04",
+        "metrics": {
+          "accuracy": 0.9825,
+          "f1_score": 0.9861,
+          "precision": 0.9861,
+          "recall": 0.9861
+        },
+        "thresholds": {
+          "min_accuracy": 0.9,
+          "min_f1": 0.9
+        },
+        "passed": true,
+        "alias_assigned": "candidate"
+      },
+      "promotion": {
+        "promoted": true,
+        "model_name": "BreastCancerClassifier",
+        "champion_version": "2",
+        "champion_f1": 0.9861,
+        "previous_champion_version": "1",
+        "model_uri": "models:/BreastCancerClassifier@champion"
+      }
+    },
+    {
+      "label": "v3",
+      "model_name": "BreastCancerClassifier",
+      "version": "3",
+      "run_id": "5dee6e8c39ea4f2f8aca04e66c782f5c",
+      "run_name": "v3_candidate_C5.0",
+      "hyperparameters": {
+        "C": 5.0,
+        "max_iter": 1000,
+        "imputer_strategy": "median"
+      },
+      "metrics": {
+        "accuracy": 0.9825,
+        "precision": 0.9861,
+        "recall": 0.9861,
+        "f1_score": 0.9861,
+        "roc_auc": 0.995
+      },
+      "tracking_uri": "sqlite:///C:/Users/User1/.gemini/antigravity/scratch/mlops-end-to-end-project/mlflow.db",
+      "validation": {
+        "model_name": "BreastCancerClassifier",
+        "version": "3",
+        "run_id": "5dee6e8c39ea4f2f8aca04e66c782f5c",
+        "metrics": {
+          "accuracy": 0.9825,
+          "f1_score": 0.9861,
+          "precision": 0.9861,
+          "recall": 0.9861
+        },
+        "thresholds": {
+          "min_accuracy": 0.9,
+          "min_f1": 0.9
+        },
+        "passed": true,
+        "alias_assigned": "candidate"
+      }
+    }
+  ],
+  "final_champion_version": "2"
+}

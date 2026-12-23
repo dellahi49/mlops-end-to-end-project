@@ -1,0 +1,18 @@
+{
+  "generated_at": "2026-12-23T00:11:21.487988+00:00",
+  "data_source": "data/processed/*.parquet",
+  "model_type": "LogisticRegression",
+  "hyperparameters": {
+    "C": 1.0,
+    "max_iter": 1000,
+    "imputer_strategy": "median",
+    "random_state": 42
+  },
+  "train_samples": 455,
+  "test_samples": 114,
+  "accuracy": 0.9825,
+  "precision": 0.9861,
+  "recall": 0.9861,
+  "f1_score": 0.9861,
+  "roc_auc": 0.9954
+}

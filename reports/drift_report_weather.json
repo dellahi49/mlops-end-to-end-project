@@ -1,0 +1,39 @@
+{
+  "generated_at": "2026-12-23T00:12:04.555943+00:00",
+  "alpha": 0.05,
+  "psi_threshold": 0.2,
+  "total_features_checked": 2,
+  "drifted_features_count": 2,
+  "drifted_share": 1.0,
+  "global_drift_alert": true,
+  "drifted_features": [
+    "temperature",
+    "humidity"
+  ],
+  "note": "Une d\u00e9rive statistique ne prouve pas \u00e0 elle seule une baisse de performance du mod\u00e8le : v\u00e9rifier la qualit\u00e9 des donn\u00e9es, l'impact m\u00e9tier et les labels r\u00e9els.",
+  "features": [
+    {
+      "feature": "temperature",
+      "ref_mean": 27.9133,
+      "prod_mean": 35.1348,
+      "ks_statistic": 0.717,
+      "ks_p_value": 0.0,
+      "psi": 3.0487,
+      "jensen_shannon": 0.5787,
+      "drift_detected": true,
+      "severity": "HIGH"
+    },
+    {
+      "feature": "humidity",
+      "ref_mean": 59.349,
+      "prod_mean": 47.9854,
+      "ks_statistic": 0.489,
+      "ks_p_value": 0.0,
+      "psi": 1.4005,
+      "jensen_shannon": 0.4072,
+      "drift_detected": true,
+      "severity": "HIGH"
+    }
+  ],
+  "scenario": "Cours 9 TP 6 \u2014 Exemple temperature / humidity"
+}

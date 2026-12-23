@@ -1,0 +1,15 @@
+{
+  "status": "PASSED",
+  "health_status": 200,
+  "valid_predict_status": 200,
+  "valid_predict_response": {
+    "prediction": 0,
+    "label": "malignant",
+    "probability": 1.0,
+    "model_name": "BreastCancerClassifier",
+    "model_alias": "champion",
+    "trace_id": "0fc35f0f86d6"
+  },
+  "invalid_predict_status": 422,
+  "metrics_endpoint_ok": true
+}

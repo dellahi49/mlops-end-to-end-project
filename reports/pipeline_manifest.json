@@ -1,0 +1,34 @@
+{
+  "generated_at": "2026-12-23T00:12:04.791981+00:00",
+  "pipeline_status": "SUCCESS",
+  "git_commit": "uncommitted",
+  "python_version": "3.13.0",
+  "dataset": {
+    "name": "breast_cancer_wisconsin",
+    "raw_parquet_sha256": "86b07534a73036fcb94f11196cd9e555723339f74719787edfa048683c8075ac",
+    "row_count": 569
+  },
+  "local_metrics": {
+    "accuracy": 0.9825,
+    "f1_score": 0.9861,
+    "precision": 0.9861,
+    "recall": 0.9861,
+    "roc_auc": 0.9954
+  },
+  "mlflow_registry": {
+    "model_name": "BreastCancerClassifier",
+    "registered_versions": [
+      "1",
+      "2",
+      "3"
+    ],
+    "champion_version": "2",
+    "candidate_version": "3"
+  },
+  "drift_monitoring": {
+    "drifted_features_count": 5,
+    "total_features_checked": 30,
+    "global_drift_alert": true
+  },
+  "smoke_tests": "PASSED"
+}

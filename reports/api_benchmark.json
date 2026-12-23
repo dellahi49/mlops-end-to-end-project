@@ -1,0 +1,26 @@
+{
+  "generated_at": "2026-12-23T00:12:18.016022+00:00",
+  "requests_tested": 30,
+  "tests": {
+    "health_check": 200,
+    "invalid_length": 422,
+    "invalid_type": 422,
+    "valid_prediction": 200,
+    "metrics_endpoint": 200
+  },
+  "sample_prediction": {
+    "prediction": 0,
+    "label": "malignant",
+    "probability": 1.0,
+    "model_name": "BreastCancerClassifier",
+    "model_alias": "champion",
+    "trace_id": "1a5e67410018"
+  },
+  "latency_ms": {
+    "mean": 11.896,
+    "median": 10.684,
+    "p95": 15.805,
+    "p99": 28.188,
+    "slo_p95_under_500ms": true
+  }
+}

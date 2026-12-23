@@ -1,0 +1,124 @@
+{
+  "generated_at": "2026-12-23T00:11:21.411552+00:00",
+  "dataset": "breast_cancer_wisconsin",
+  "idempotency_verified": true,
+  "raw_formats_comparison": {
+    "csv": {
+      "path": "breast_cancer_raw.csv",
+      "size_bytes": 141323
+    },
+    "json": {
+      "path": "breast_cancer_raw.json",
+      "size_bytes": 473674
+    },
+    "parquet": {
+      "path": "breast_cancer_raw.parquet",
+      "size_bytes": 148436,
+      "sha256": "86b07534a73036fcb94f11196cd9e555723339f74719787edfa048683c8075ac"
+    }
+  },
+  "quality_validation": {
+    "status": "PASSED",
+    "row_count": 569,
+    "feature_count": 30,
+    "total_missing_values": 0,
+    "max_missing_rate_observed": 0.0,
+    "duplicate_key_count": 0,
+    "non_finite_count": 0,
+    "negative_feature_violations": [],
+    "target_distribution": {
+      "0": 212,
+      "1": 357
+    },
+    "total_iqr_outlier_flags": 608,
+    "iqr_sample_summary": {
+      "mean_radius": {
+        "q1": 11.7,
+        "q3": 15.78,
+        "iqr": 4.08,
+        "lower_bound": 5.58,
+        "upper_bound": 21.9,
+        "outlier_count": 14,
+        "outlier_pct": 2.46
+      },
+      "mean_texture": {
+        "q1": 16.17,
+        "q3": 21.8,
+        "iqr": 5.63,
+        "lower_bound": 7.725,
+        "upper_bound": 30.245,
+        "outlier_count": 7,
+        "outlier_pct": 1.23
+      },
+      "mean_perimeter": {
+        "q1": 75.17,
+        "q3": 104.1,
+        "iqr": 28.93,
+        "lower_bound": 31.775,
+        "upper_bound": 147.495,
+        "outlier_count": 13,
+        "outlier_pct": 2.28
+      },
+      "mean_area": {
+        "q1": 420.3,
+        "q3": 782.7,
+        "iqr": 362.4,
+        "lower_bound": -123.3,
+        "upper_bound": 1326.3,
+        "outlier_count": 25,
+        "outlier_pct": 4.39
+      },
+      "mean_smoothness": {
+        "q1": 0.0864,
+        "q3": 0.1053,
+        "iqr": 0.0189,
+        "lower_bound": 0.058,
+        "upper_bound": 0.1337,
+        "outlier_count": 6,
+        "outlier_pct": 1.05
+      }
+    }
+  },
+  "leakage_checks": {
+    "train_val_overlap": 0,
+    "train_test_overlap": 0,
+    "val_test_overlap": 0
+  },
+  "splits": {
+    "train_rows": 364,
+    "val_rows": 91,
+    "test_rows": 114
+  },
+  "feature_columns": [
+    "mean_radius",
+    "mean_texture",
+    "mean_perimeter",
+    "mean_area",
+    "mean_smoothness",
+    "mean_compactness",
+    "mean_concavity",
+    "mean_concave_points",
+    "mean_symmetry",
+    "mean_fractal_dimension",
+    "radius_error",
+    "texture_error",
+    "perimeter_error",
+    "area_error",
+    "smoothness_error",
+    "compactness_error",
+    "concavity_error",
+    "concave_points_error",
+    "symmetry_error",
+    "fractal_dimension_error",
+    "worst_radius",
+    "worst_texture",
+    "worst_perimeter",
+    "worst_area",
+    "worst_smoothness",
+    "worst_compactness",
+    "worst_concavity",
+    "worst_concave_points",
+    "worst_symmetry",
+    "worst_fractal_dimension"
+  ]
+}
